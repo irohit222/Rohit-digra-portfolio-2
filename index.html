@@ -135,10 +135,10 @@ section{padding:115px 6vw}.section-head{display:flex;justify-content:space-betwe
    const nodes=[];while(walker.nextNode()) nodes.push(walker.currentNode);
    let index=0;
    nodes.forEach(node=>{
-     const parts=node.textContent.split(/(\\s+)/);const fragment=document.createDocumentFragment();
+     const parts=node.textContent.split(/(\s+)/);const fragment=document.createDocumentFragment();
      parts.forEach(part=>{
        if(!part) return;
-       if(/^\\s+$/.test(part)){fragment.appendChild(document.createTextNode(part));return;}
+       if(/^\s+$/.test(part)){fragment.appendChild(document.createTextNode(part));return;}
        const word=document.createElement('span');word.className='word';word.style.setProperty('--word-index',index++);word.textContent=part;fragment.appendChild(word);
      });
      node.parentNode.replaceChild(fragment,node);
