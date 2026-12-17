@@ -22,9 +22,11 @@ section{padding:115px 6vw}.section-head{display:flex;justify-content:space-betwe
 .hero{isolation:isolate}
 .hero-portrait{position:absolute;right:7vw;top:13%;height:68%;width:min(31vw,410px);z-index:1;border:1px solid #4a4a4a;overflow:visible;transform:rotate(2deg);box-shadow:0 30px 90px #0009;background:#121212;isolation:isolate}
 .hero-portrait>img:first-child{width:100%;height:100%;display:block;object-fit:cover;object-position:center 28%;filter:saturate(.78) contrast(1.06);transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .8s}
-.hero-portrait .face-pop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%;z-index:5;pointer-events:none;opacity:0;clip-path:polygon(29% 2%,42% 0%,55% 2%,66% 8%,72% 17%,75% 28%,73% 39%,69% 47%,76% 53%,91% 57%,100% 66%,100% 100%,7% 100%,0 91%,0 72%,8% 61%,19% 55%,27% 51%,22% 44%,16% 35%,13% 24%,17% 13%);filter:saturate(1) contrast(1.08) drop-shadow(0 18px 13px #000c);transform:translate3d(0,22px,0) scale(.97);transform-origin:50% 55%;transition:opacity .25s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
-.hero-portrait:hover>img:first-child{transform:scale(1.045);filter:saturate(1) contrast(1.06)}
-.hero-portrait:hover .face-pop{opacity:1;transform:translate3d(0,-24px,0) scale(1.055)}
+.hero-portrait{background:#ecebe7;transition:background-color .35s ease}
+.hero-portrait>img:first-child{transition:opacity .3s ease,transform .8s cubic-bezier(.2,.8,.2,1),filter .5s}
+.hero-portrait .figure-pop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%;z-index:5;pointer-events:none;opacity:0;clip-path:url(#rohit-figure-cutout);filter:saturate(1) contrast(1.06) drop-shadow(0 18px 16px #0009);transform:translate3d(0,0,0) scale(1);transform-origin:50% 55%;transition:opacity .3s ease,transform .65s cubic-bezier(.2,.8,.2,1);backface-visibility:hidden}
+.hero-portrait:hover>img:first-child{opacity:0;transform:scale(1.015)}
+.hero-portrait:hover .figure-pop{opacity:1;transform:translate3d(0,-22px,0) scale(1.025)}
 .hero-portrait:after{content:"ROHIT / ON SET";position:absolute;bottom:14px;left:14px;font:9px 'DM Mono',monospace;letter-spacing:.16em;color:#fff;background:#080808bb;padding:8px 10px;z-index:6}
 #scene{right:20vw;width:min(40vw,560px);opacity:.64}
 .hero h1{max-width:900px;text-shadow:0 6px 34px #08080866}
@@ -34,7 +36,7 @@ section{padding:115px 6vw}.section-head{display:flex;justify-content:space-betwe
 .contact{padding-bottom:70px}.contact h2{font-size:clamp(55px,11vw,145px);line-height:.85;letter-spacing:-.1em;margin:25px 0 50px}.contact h2 span{color:var(--accent)}.contact-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:25px;gap:20px}.contact-links{display:flex;gap:25px;font:11px 'DM Mono',monospace;color:#aaa}.contact-links a:hover{color:var(--accent)}footer{padding:25px 6vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:#666;font:10px 'DM Mono',monospace}
 .reveal{opacity:0;transform:translateY(25px);transition:opacity .8s,transform .8s}.reveal.visible{opacity:1;transform:none}
 @media(max-width:700px){nav{padding:0 5vw;height:65px}.navlinks{gap:13px;font-size:9px}.availability{display:none}.hero{min-height:780px;padding:8vh 5vw 5vh}.hero h1{font-size:18vw;margin:8vh 0}#scene{width:95vw;height:48%;top:22%;right:-22vw;opacity:.7}.hero-bottom{align-items:start;flex-direction:column}.scroll{align-self:end}.section-head{align-items:start;gap:15px;flex-direction:column}.section-note{text-align:left}.work-grid{grid-template-columns:1fr}.work-card:first-child{grid-row:auto;min-height:380px}.work-card{min-height:300px}.about-layout{grid-template-columns:1fr;gap:30px}.skills-grid{grid-template-columns:repeat(2,1fr)}section{padding:85px 5vw}.contact-row{align-items:start;flex-direction:column}.contact-links{flex-wrap:wrap}footer{padding:22px 5vw;gap:15px;flex-wrap:wrap}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}.hero-portrait .face-pop{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}.hero-portrait .figure-pop{display:none}}
 
 /* Scroll-led typography */
 .text-animated .word{display:inline-block;opacity:0;transform:translate3d(0,22px,0) rotateX(-28deg);transform-origin:50% 100%;transition:opacity .65s ease,transform .75s cubic-bezier(.2,.75,.2,1);transition-delay:calc(var(--word-index,0)*32ms);will-change:transform,opacity}
@@ -61,6 +63,7 @@ section{padding:115px 6vw}.section-head{display:flex;justify-content:space-betwe
 </head>
 <body>
 <div class="noise"></div>
+<svg class="portrait-defs" aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden"><defs><clipPath id="rohit-figure-cutout" clipPathUnits="objectBoundingBox"><path d="M .38 .045 C .29 .045 .21 .075 .16 .13 C .11 .19 .09 .28 .11 .37 C .12 .43 .17 .48 .19 .52 C .15 .55 .08 .57 .03 .62 C .01 .65 0 .69 0 .73 L 0 .995 L 1 .995 L 1 .70 C .99 .65 .96 .61 .91 .59 C .87 .57 .82 .56 .78 .54 C .77 .51 .78 .48 .76 .45 C .78 .40 .77 .35 .75 .30 C .74 .20 .68 .13 .61 .09 C .54 .05 .47 .04 .38 .045 Z"/></clipPath></defs></svg>
 <div class="scroll-progress" aria-hidden="true"><span></span></div>
 <nav>
   <a class="logo" href="#top">RD<span>®</span></a>
@@ -71,7 +74,7 @@ section{padding:115px 6vw}.section-head{display:flex;justify-content:space-betwe
 <header class="hero">
   <div class="hero-top">Independent creative / Mumbai, India</div>
   <canvas id="scene" aria-hidden="true"></canvas>
-  <div class="hero-portrait"><img src="rohit-editorial.jpg.PNG" alt="Rohit Digra — video editor and creative content creator" fetchpriority="high"><img class="face-pop" src="rohit-editorial.jpg.PNG" alt="" aria-hidden="true"></div>
+  <div class="hero-portrait"><img src="rohit-editorial.jpg.PNG" alt="Rohit Digra — video editor and creative content creator" fetchpriority="high"><img class="figure-pop" src="rohit-editorial.jpg.PNG" alt="" aria-hidden="true"></div>
   <h1>ROHIT<br><span class="outline">DI</span><span class="lime">GRA</span><sup style="font-size:.18em;vertical-align:top;letter-spacing:0">®</sup></h1>
   <div class="hero-bottom">
     <p class="intro"><strong>Video Editor & Creative Content Creator.</strong><br>Turning ideas into visuals through editing, motion, storytelling and AI-powered creativity.</p>
